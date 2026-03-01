@@ -1,0 +1,222 @@
+//Pair.h
+#pragma once
+#include <string>
+
+using namespace std;
+
+class Pair
+{
+private:
+    double first;
+    double second;
+
+public:
+    // конструктори
+    Pair();
+    Pair(double f, double s);
+
+    // метод ініціалізації
+    void Init(double f, double s);
+
+    // методи доступу
+    double GetFirst() const;
+    double GetSecond() const;
+
+    // методи запису
+    void SetFirst(double f);
+    void SetSecond(double s);
+
+    // введення з клавіатури
+    void Read();
+
+    // виведення на екран
+    void Display() const;
+
+    // перетворення в рядок
+    string toString() const;
+
+    // обчислення добутку
+    double Product() const;
+};
+//Pair.cpp
+#include "Pair.h"
+#include <iostream>
+#include <sstream>
+#include <stdexcept>
+
+using namespace std;
+
+// конструктор за замовчуванням
+Pair::Pair() : first(0), second(0) {}
+
+// конструктор з параметрами
+Pair::Pair(double f, double s)
+{
+    Init(f, s);
+}
+
+// ініціалізація
+void Pair::Init(double f, double s)
+{
+    SetFirst(f);
+    SetSecond(s);
+}
+
+// гетери
+double Pair::GetFirst() const { return first; }
+double Pair::GetSecond() const { return second; }
+
+// сетери з перевіркою
+void Pair::SetFirst(double f)
+{
+    if (f <= 0)
+        throw invalid_argument("First number must be > 0");
+    first = f;
+}
+
+void Pair::SetSecond(double s)
+{
+    if (s <= 0)
+        throw invalid_argument("Second number must be > 0");
+    second = s;
+}
+
+// введення
+void Pair::Read()
+{
+    double f, s;
+    cout << "Enter first number: ";
+    cin >> f;
+    cout << "Enter second number: ";
+    cin >> s;
+    Init(f, s);
+}
+
+// виведення
+void Pair::Display() const
+{
+    cout << "First = " << first << ", Second = " << second << endl;
+}
+
+// перетворення в рядок
+string Pair::toString() const
+{
+    stringstream ss;
+    ss << "(" << first << ", " << second << ")";
+    return ss.str();
+}
+
+// добуток
+double Pair::Product() const
+{
+    return first * second;
+}
+//Rectangle.h
+#pragma once
+#include "Pair.h"
+#include <string>
+
+using namespace std;
+
+class Rectangle
+{
+private:
+    Pair sides; // контейнер містить пару чисел (сторони)
+
+public:
+    // конструктори
+    Rectangle();
+    Rectangle(double a, double b);
+
+    // ініціалізація
+    void Init(double a, double b);
+
+    // доступ до сторін
+    Pair GetSides() const;
+    void SetSides(const Pair& p);
+
+    // введення
+    void Read();
+
+    // виведення
+    void Display() const;
+
+    // перетворення в рядок
+    string toString() const;
+
+    // периметр
+    double Perimeter() const;
+
+    // площа
+    double Area() const;
+};
+//Rectangle.cpp
+#include "Rectangle.h"
+#include <iostream>
+#include <sstream>
+
+using namespace std;
+
+// конструктор за замовчуванням
+Rectangle::Rectangle() : sides(1, 1) {}
+
+// конструктор з параметрами
+Rectangle::Rectangle(double a, double b)
+{
+    Init(a, b);
+}
+
+// ініціалізація
+void Rectangle::Init(double a, double b)
+{
+    sides.Init(a, b);
+}
+
+// гетер
+Pair Rectangle::GetSides() const
+{
+    return sides;
+}
+
+// сетер
+void Rectangle::SetSides(const Pair& p)
+{
+    sides = p;
+}
+
+// введення
+void Rectangle::Read()
+{
+    cout << "Enter rectangle sides:\n";
+    sides.Read();
+}
+
+// виведення
+void Rectangle::Display() const
+{
+    cout << "Rectangle sides: " << sides.toString() << endl;
+    cout << "Perimeter = " << Perimeter() << endl;
+    cout << "Area = " << Area() << endl;
+}
+
+// перетворення в рядок
+string Rectangle::toString() const
+{
+    stringstream ss;
+    ss << "Sides: " << sides.toString()
+        << ", Perimeter: " << Perimeter()
+        << ", Area: " << Area();
+    return ss.str();
+}
+
+// периметр
+double Rectangle::Perimeter() const
+{
+    return 2 * (sides.GetFirst() + sides.GetSecond());
+}
+
+// площа
+double Rectangle::Area() const
+{
+    return sides.Product();
+}
